@@ -36,7 +36,7 @@ Item {
         HoverHandler { id: hover }
 
         TapHandler {
-            onTapped: Hyprland.dispatch("exec noctalia msg panel-toggle launcher")
+            onTapped: Hyprland.dispatch("exec hyprbar msg panel-toggle launcher")
         }
     }
 }

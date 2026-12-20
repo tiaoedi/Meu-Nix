@@ -11,14 +11,6 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hyprland = {
-      url = "github:hyprwm/Hyprland/v0.55.4";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,7 +27,7 @@
     ...
   }: let
     system = "x86_64-linux";
-    host = "Nix";
+    host = "myrouter";
     username = "pc120";
     pkgs = import nixpkgs {
       inherit system;
@@ -43,10 +35,10 @@
         allowUnfree = true;
       };
     };
-    waybarWeatherPkg = pkgs.callPackage ./pkgs/waybar-weather.nix {};
+    hyprbarPkg = pkgs.callPackage ./pkgs/hyprbar.nix {};
   in {
     packages.${system} = {
-      waybar-weather = waybarWeatherPkg;
+      hyprbar = hyprbarPkg;
     };
     nixosConfigurations = {
       "${host}" = nixpkgs.lib.nixosSystem rec {
@@ -74,12 +66,10 @@
             nix.settings = {
               extra-substituters = [
                 "https://niri.cachix.org"
-                "https://noctalia.cachix.org"
                 "https://hyprland.cachix.org"
               ];
               extra-trusted-public-keys = [
                 "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
-                "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
                 "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
               ];
             };
@@ -104,12 +94,11 @@
             };
           }
           inputs.catppuccin.nixosModules.catppuccin
-          inputs.hyprland.nixosModules.default
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "backup";
+            home-manager.backupFileExtension = "hm-backup-20261220";
             home-manager.extraSpecialArgs = {
               inherit inputs system username host;
             };
@@ -120,7 +109,6 @@
               imports = [
                 ./modules/home/default.nix
                 inputs.niri.homeModules.niri
-                inputs.hyprland.homeManagerModules.default
               ];
             };
           }

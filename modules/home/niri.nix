@@ -1,6 +1,7 @@
-{...}: {
+{pkgs, ...}: {
   programs.niri = {
     enable = true;
+    package = pkgs.niri;
 
     settings = {
       # ── Debug ────────────────────────────────────────────────────────────
@@ -134,7 +135,7 @@
 
       # ── Autostart ────────────────────────────────────────────────────────
       spawn-at-startup = [
-        {command = ["noctalia"];}
+        {command = ["hyprbar"];}
         {command = ["xwayland-satellite"];}
         {command = ["kdeconnect-indicator"];}
         {command = ["sh" "-c" "nm-applet --indicator"];}
@@ -180,7 +181,7 @@
       # ── Layer Rules ──────────────────────────────────────────────────────
       layer-rules = [
         {
-          matches = [{namespace = "^noctalia-overview*";}];
+          matches = [{namespace = "^hyprbar-backdrop";}];
           place-within-backdrop = true;
         }
       ];
@@ -204,13 +205,13 @@
           hotkey-overlay.title = "Lock the Screen: swaylock";
         };
         "Mod+Print".action.spawn = ["flameshot"];
-        "Mod+X".action.spawn = ["noctalia" "msg" "panel-toggle" "session"];
+        "Mod+X".action.spawn = ["hyprbar" "msg" "panel-toggle" "session"];
         "Mod+F4".action.spawn = ["gimp"];
         "Mod+F3" = {
           action.spawn = ["firefox"];
           hotkey-overlay.title = "Run an Application: firefox";
         };
-        "Mod+F5".action.spawn = ["noctalia" "msg" "panel-toggle" "clipboard"];
+        "Mod+F5".action.spawn = ["hyprbar" "msg" "panel-toggle" "clipboard"];
         "Mod+F6".action.spawn = ["vlc"];
         "Mod+F1" = {
           action.spawn = ["brave"];
@@ -228,7 +229,7 @@
           action.spawn = ["rofi" "-show" "drun"];
           hotkey-overlay.title = "Run an Application: rofi";
         };
-        "Mod+F12".action.spawn = ["sh" "-c" "noctalia msg panel-toggle launcher"];
+        "Mod+F12".action.spawn = ["hyprbar" "msg" "panel-toggle" "launcher"];
 
         # Orca
         "Super+Alt+S" = {

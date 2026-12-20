@@ -16,8 +16,7 @@
     ./overview.nix
     ./niri.nix
     ./hyprland.nix
-    ./hypridle.nix
-    ./noctalia.nix
+    ./hyprbar.nix
     #./bar/bar.nix
     ./overview-toggle.nix
     ./cursor.nix

@@ -42,7 +42,7 @@ Item {
 
     Process {
         id: wallpaperProcess
-        command: ["noctalia-shell", "ipc", "call", "wallpaper", "get", "HDMI-A-1"]
+        command: ["hyprbar", "msg", "wallpaper-get", "HDMI-A-1"]
         running: GlobalStates.overviewOpen
         property string result: ""
         stdout: SplitParser { onRead: data => wallpaperProcess.result += data }
