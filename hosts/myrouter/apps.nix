@@ -118,7 +118,7 @@ in {
   # outros binários dinâmicos do /home que dependam só de glibc/libstdc++.
   programs.nix-ld = {
     enable = true;
-    libraries = lib.mkAfter [pkgs.glibc pkgs.stdenv.cc.cc.lib];
+    libraries = lib.mkAfter [pkgs.glibc pkgs.stdenv.cc.cc.lib pkgs.vulkan-loader];
   };
 
   # VMs/QEMU usados pelo libvirt/virt-manager

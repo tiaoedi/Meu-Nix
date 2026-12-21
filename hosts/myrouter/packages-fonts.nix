@@ -12,6 +12,8 @@
         proxmoxer # user pip
         scapy # user pip
         speedtest-cli # user pip
+        tkinter # hrprbar-config (Configurações do Hyprland)
+        pillow # hrprbar-config
       ]
   );
 in {
@@ -21,6 +23,7 @@ in {
     (with pkgs; [
       # System Packages
       fastfetch
+      xorg.libXcursor # hrprbar-config (Configurações do Hyprland)
     ])
     ++ [
       python-packages

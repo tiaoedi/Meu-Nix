@@ -21,6 +21,7 @@ in {
     ../../modules/vm-guest-services.nix
     ../../modules/local-hardware-clock.nix
     ../../modules/pipewire.nix
+    ../../modules/daily-system-update.nix
   ];
 
   # BOOT related stuffV
