@@ -17,8 +17,8 @@ hl.monitor({
     position = "0x0",
     scale = 1,
     bitdepth = 10,
-    -- HDR forçado sempre (antes: srgb + auto-HDR apenas em fullscreen).
-    -- Alternativa: "hdredid" usa os primários/luminância do EDID do monitor.
+    -- HDR sempre ativo (preset HDR padrão, testado no Fedora e aprovado).
+    -- SDR mais claro: brilho 1.8x e branco SDR em 250 nits.
     cm = "hdr",
     vrr = 1,
     sdrbrightness = 1.8,
@@ -31,6 +31,9 @@ hl.monitor({
     mode = "1920x1080@60",
     position = "0x-1080",
     scale = 1,
+    bitdepth = 8,
+    -- Monitor SDR (sem HDR): sRGB padrão, sem os ajustes de HDR do DP-1.
+    cm = "srgb",
 })
 
 
@@ -48,7 +51,7 @@ hl.env("HYPRCURSOR_THEME", "hyprbar-1")
 hl.env("XCURSOR_THEME", "hyprbar-1")
 hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_SIZE", "32")
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card1:/dev/dri/renderD128")
+hl.env("AQ_DRM_DEVICES", "/dev/dri/card1")
 
 -- Shake cursor: sacudir o mouse rápido amplia o cursor (estilo macOS).
 -- Plugin em hypr/hyprland-shake-cursor neste repo (make install). Remover: comentar estas linhas.
@@ -59,15 +62,15 @@ do
     if fh then
         fh:close()
         hl.plugin.load(plugin)
+        hl.config({
+            ["plugin.shake_cursor.scale"] = 3.0,
+            ["plugin.shake_cursor.hold_ms"] = 1100,
+            ["plugin.shake_cursor.reversals"] = 4,
+        })
     else
         print("[hyprland.lua] shake-cursor.so ausente em " .. plugin .. " (plugin ignorado)")
     end
 end
-hl.config({
-    ["plugin.shake_cursor.scale"] = 3.0,
-    ["plugin.shake_cursor.hold_ms"] = 1100,
-    ["plugin.shake_cursor.reversals"] = 4,
-})
 
 -- ── Config ───────────────────────────────────────────────────────
  hl.config({
@@ -90,7 +93,7 @@ hl.config({
 
     render = {
         cm_enabled = true,
-        cm_auto_hdr = 1,
+        cm_auto_hdr = 0, -- 0 = nao ativar HDR automatico (borrava video em fullscreen)
     },
 
     cursor = {
@@ -186,7 +189,7 @@ hl.bind(mainMod .. " + SHIFT + SPACE", toggle_layout, { description = "Alternar 
 -- 3. Aplicativos e lançadores
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(term), { description = "Abrir terminal Kitty" })
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(files), { description = "Abrir gerenciador de arquivos" })
-hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("env GTK_IM_MODULE=cedilla brave-browser --ozone-platform=x11"), { description = "Abrir navegador Brave" })
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("env GTK_IM_MODULE=cedilla brave"), { description = "Abrir navegador Brave" })
 hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd(browser), { description = "Abrir navegador Chrome" })
 hl.bind(mainMod .. " + F3", hl.dsp.exec_cmd("firefox"), { description = "Abrir navegador Firefox" })
 hl.bind(mainMod .. " + F4", hl.dsp.exec_cmd("gimp"), { description = "Abrir GIMP" })

@@ -1,25 +1,23 @@
 {pkgs, ...}: let
-  arcAuroraCursors = pkgs.stdenv.mkDerivation {
-    name = "arc-aurora-cursors";
-    src = pkgs.fetchFromGitHub {
-      owner = "yeyushengfan258";
-      repo = "ArcAurora-Cursors";
-      rev = "main";
-      sha256 = "sha256-u/x8aEeOskv6R8uCB4ojn9tXxTxflejWACxgp03o9PI=";
-    };
+  # Tema de cursor hyprbar-1 empacotado localmente (pkgs/cursors/hyprbar-1).
+  # Antes o pointerCursor apontava para um tema inexistente dentro do pacote
+  # ArcAurora, gerando links quebrados em ~/.icons e ~/.local/share/icons.
+  hyprbarCursors = pkgs.stdenvNoCC.mkDerivation {
+    name = "hyprbar-cursors";
+    src = ../../pkgs/cursors/hyprbar-1;
+    dontUnpack = true;
     installPhase = ''
-      mkdir -p $out/share/icons/ArcAurora-Cursors
-      cp -r dist/cursors $out/share/icons/ArcAurora-Cursors/
-      cp dist/index.theme $out/share/icons/ArcAurora-Cursors/
+      mkdir -p $out/share/icons/hyprbar-1
+      cp -a $src/. $out/share/icons/hyprbar-1/
     '';
   };
 in {
-  home.packages = [arcAuroraCursors];
+  home.packages = [hyprbarCursors];
 
   home.pointerCursor = {
-    package = arcAuroraCursors;
-    name = "ArcAurora-Cursors";
-    size = 24;
+    package = hyprbarCursors;
+    name = "hyprbar-1";
+    size = 32;
     gtk.enable = true;
     x11.enable = true;
   };

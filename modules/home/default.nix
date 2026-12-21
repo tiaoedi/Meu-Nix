@@ -16,6 +16,7 @@
     ./overview.nix
     ./niri.nix
     ./hyprland.nix
+    ./kdeconnect.nix
     ./hyprbar.nix
     #./bar/bar.nix
     ./overview-toggle.nix
