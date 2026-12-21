@@ -311,15 +311,7 @@ hl.window_rule({
     suppress_event = "fullscreen maximize",
 })
 
--- Navegadores (Chrome XWayland/Brave): não sincronizar fullscreen do compositor
--- com o cliente. Evita que Super+F (maximize, modo 1) "caia" quando o site pede
--- fullscreen (ex.: tecla F no YouTube), pois o pedido do cliente passaria a
--- conflitar com o estado maximizado já ativo.
-hl.window_rule({
-    name = "browser-fullscreen-no-sync",
-    match = { class = "^(Google-chrome|google-chrome|Brave-browser|brave-browser)$" },
-    sync_fullscreen = false,
-})
+
 
 hl.window_rule({
     name = "nautilus-floating",
