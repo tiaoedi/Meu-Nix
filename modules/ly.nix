@@ -6,6 +6,9 @@
 }: {
   services.greetd.enable = lib.mkDefault false;
 
+  # Desbloqueia o gnome-keyring no login do Ly (senão Brave/Chrome pedem senha)
+  security.pam.services.ly.enableGnomeKeyring = true;
+
   services.displayManager.ly = {
     enable = true;
     settings = {

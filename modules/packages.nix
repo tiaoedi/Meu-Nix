@@ -169,7 +169,8 @@
     kdePackages.polkit-kde-agent-1
     tailscale
     firefox
-    brave
+    # Brave: ANGLE via Vulkan evita o crash GL da RX 580 e expõe encode H.264 por hardware.
+    (brave.override { commandLineArgs = "--use-gl=angle --use-angle=vulkan --enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,WaylandWindowDecorations"; })
     # qt6ct
     #qt6.qtwayland
     #qt6Packages.qtstyleplugin-kvantum # kvantum
@@ -214,7 +215,6 @@
     slurp
     swappy
     serie #git cli tool
-    swaynotificationcenter
     awww
     unzip
     wallust
@@ -229,7 +229,6 @@
     xdg-user-dirs #needed for copy.sh
     yt-dlp
 
-    (inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default)
 
     # Utils
     #browsr # file browser   # Fails python build 11/14/2025
