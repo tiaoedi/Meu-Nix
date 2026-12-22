@@ -57,7 +57,7 @@ in {
       lualine = {
         enable = true;
         settings = {
-          options = {theme = "catppuccin";};
+          options = {theme = "catppuccin-nvim";};
         };
       };
       bufferline.enable = true;
