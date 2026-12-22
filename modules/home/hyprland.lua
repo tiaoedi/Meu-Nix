@@ -216,7 +216,7 @@ hl.bind("ALT + SHIFT + V", hl.dsp.exec_cmd(hyprbar .. " msg plugin noctalia/scre
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(hyprbar .. " msg plugin noctalia/screen_recorder:service all stop"), { description = "Parar gravação da tela" })
 hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd(hyprbar .. " msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"), { description = "Abrir guia visual de atalhos" })
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(hyprbar .. " msg window-switcher"), { description = "Abrir alternador de janelas" })
-hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("swaylock"), { description = "Bloquear a tela" })
+hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd(hyprbar .. " msg session lock"), { description = "Bloquear a tela" })
 
 -- 4b. Captura e gravação (Flameshot)
 hl.bind("Print", hl.dsp.exec_cmd("flameshot"), { description = "Abrir Flameshot" })
