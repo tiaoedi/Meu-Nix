@@ -189,7 +189,7 @@ hl.bind(mainMod .. " + SHIFT + SPACE", toggle_layout, { description = "Alternar 
 -- 3. Aplicativos e lançadores
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(term), { description = "Abrir terminal Kitty" })
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(files), { description = "Abrir gerenciador de arquivos" })
-hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("env GTK_IM_MODULE=cedilla brave"), { description = "Abrir navegador Brave" })
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("env GTK_IM_MODULE=cedilla brave --ozone-platform=x11"), { description = "Abrir navegador Brave" })
 hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd(browser), { description = "Abrir navegador Chrome" })
 hl.bind(mainMod .. " + F3", hl.dsp.exec_cmd("firefox"), { description = "Abrir navegador Firefox" })
 hl.bind(mainMod .. " + F4", hl.dsp.exec_cmd("gimp"), { description = "Abrir GIMP" })
