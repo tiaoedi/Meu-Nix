@@ -22,6 +22,11 @@ in
       Type = "oneshot";
       ExecStart = "${updateScript}/bin/daily-system-update";
       User = "root";
+      # Carrega GITHUB_TOKEN de arquivo root-only (opcional, o "-" ignora
+      # se não existir). Evita o rate limit de 60 req/h da API GitHub no
+      # 'nix flake update' (com token: 5000 req/h). O runuser herda o
+      # ambiente, então o nix roda como pc120 com o token.
+      EnvironmentFile = [ "-/etc/github-token.env" ];
     };
   };
 
