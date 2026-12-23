@@ -362,6 +362,14 @@ hl.window_rule({
     size = "1100 600",
 })
 
+
+hl.window_rule({
+    name = "motog54-camera-floating",
+    match = { title = "^MotoG54 Camera$" },
+    float = true,
+    size = "220 190",
+})
+
 -- For Hyprbar color templates
 require("hyprbar").apply_theme()
 
