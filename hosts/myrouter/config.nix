@@ -14,6 +14,7 @@ in {
     ./users.nix
     ./packages-fonts.nix
     ./apps.nix
+    ./proton-vpn.nix
     ../../modules/amd-drivers.nix
     ../../modules/nvidia-drivers.nix
     ../../modules/nvidia-prime-drivers.nix
@@ -22,6 +23,7 @@ in {
     ../../modules/local-hardware-clock.nix
     ../../modules/pipewire.nix
     ../../modules/daily-system-update.nix
+    ../../modules/jellyfin-iptv-refresh.nix
   ];
 
   # BOOT related stuffV
