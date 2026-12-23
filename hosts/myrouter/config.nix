@@ -170,8 +170,8 @@ in {
 
     libinput.enable = true;
 
-    rpcbind.enable = true;
-    nfs.server.enable = true;
+    rpcbind.enable = false;
+    nfs.server.enable = false;
 
     openssh.enable = true;
     flatpak.enable = true;
@@ -372,15 +372,11 @@ in {
 
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [80 443];
+    allowedTCPPorts = [ ];
     allowedUDPPortRanges = [
       {
         from = 4000;
         to = 4007;
-      }
-      {
-        from = 8000;
-        to = 8010;
       }
     ];
     trustedInterfaces = ["virbr0" "waydroid0"];

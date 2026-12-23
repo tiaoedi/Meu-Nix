@@ -131,11 +131,11 @@ in {
   # Cockpit e Samba estavam ativos no Fedora.
   # O smb.conf/senhas do Samba ficam em /etc (perdidos ao formatar): migrar antes.
   services.cockpit = {
-    enable = true;
+    enable = false;
     openFirewall = true; # porta 9090
   };
   services.samba = {
-    enable = true;
+    enable = false;
     openFirewall = true; # 137-139/tcp+udp e 445/tcp
   };
 
