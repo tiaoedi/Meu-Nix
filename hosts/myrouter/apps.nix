@@ -73,6 +73,8 @@ in {
     # Desktop / utilitários
     luciole
     proton-vpn
+    # CLI oficial da Proton VPN (usado pelos wrappers ~/.local/bin/protonvpn e vpn)
+    proton-vpn-cli
     fuzzel
     flameshot
     wtype
@@ -111,7 +113,9 @@ in {
     uv
     pipx
   ])
-  ++ [androidEmulator]
+  ++ [
+    androidEmulator
+  ]
   ++ androidDesktopItems;
 
   # Permite rodar o opencode 2.6.5 preservado em ~/.npm-global (ELF Bun) e
