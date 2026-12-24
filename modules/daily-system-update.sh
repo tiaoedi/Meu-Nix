@@ -27,10 +27,6 @@ log() {
 # Proteção contra execuções simultâneas
 LOCK_FILE="/run/lock/daily-system-update.lock"
 exec 9>"$LOCK_FILE"
-if ! flock -n 9; then
-  log "Outra execução da rotina já está em andamento; abortando"
-  exit 1
-fi
 
 # Executa um comando como o usuário alvo, com HOME e PATH corretos
 # (necessário para runuser, nix, flatpak e o notificador).
@@ -43,6 +39,14 @@ status=0
 cd "$FLAKE_PATH" || exit 1
 
 log "Início da atualização do sistema e Flatpak"
+
+# Se outra execução estiver em andamento, fecha o bloco com falha
+# explícita (capturada pelo notificador).
+if ! flock -n 9; then
+  log "Falha: outra execução da rotina já está em andamento; abortando"
+  log "Fim da rotina; status final=1"
+  exit 1
+fi
 
 # 1) Atualizar o flake (commit do flake.lock)
 log "Executando nix flake update --commit-lock-file"

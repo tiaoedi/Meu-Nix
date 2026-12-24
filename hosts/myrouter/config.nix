@@ -386,6 +386,7 @@ in {
   };
 
   systemd.services.fwupd-refresh.enable = false;
+  systemd.timers.fwupd-refresh.enable = false;
   systemd.services.network-resume = {
     description = "Restart NetworkManager after resume";
     after = ["suspend.target" "hibernate.target"];
