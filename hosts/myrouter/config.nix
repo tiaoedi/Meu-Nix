@@ -104,13 +104,17 @@ in {
   };
 
   vm.guest-services.enable = false;
-  local.hardware-clock.enable = true;
+  # RTC em UTC: em hora local o relógio adianta ~3h em boots (RTC lido como
+  # local mas escrito em UTC), o que quebra DNSSEC e o loop de NTP/DNS.
+  local.hardware-clock.enable = false;
 
   # networking
   networking = {
     networkmanager.enable = true;
     hostName = "myrouter";
-    timeServers = options.networking.timeServers.default ++ ["pool.ntp.org"];
+    # Inclui servidores NTP por IP (1.1.1.1) para o relógio sincronizar mesmo
+    # sem DNS no boot — evita o loop DNSSEC/NTP quando o relógio está errado.
+    timeServers = options.networking.timeServers.default ++ ["pool.ntp.org" "1.1.1.1"];
   };
 
   networking.nftables.enable = true;
