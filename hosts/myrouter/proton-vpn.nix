@@ -5,7 +5,8 @@
   ...
 }: let
   # Migrado do Fedora: após a interface WireGuard proton0 subir, garante que
-  # o perfil use o Pi-hole (192.168.1.17) como DNS e não os DNS da Proton.
+  # o perfil use o Pi-hole (192.168.1.17) primeiro, com 1.1.1.1 como fallback,
+  # e nunca os DNS da Proton (10.2.0.1 / 2a07:b944::).
   protonPiholeDns = pkgs.writeShellScript "proton-pihole-dns" ''
     set -euo pipefail
     export PATH="${lib.makeBinPath [pkgs.coreutils pkgs.networkmanager pkgs.systemd pkgs.util-linux]}:$PATH"
@@ -20,7 +21,7 @@
     [[ "$profile_type" == wireguard ]] || exit 0
 
     nmcli connection modify uuid "$CONNECTION_UUID" \
-      ipv4.dns 192.168.1.17 \
+      ipv4.dns "192.168.1.17 1.1.1.1" \
       ipv4.ignore-auto-dns yes \
       ipv6.dns "" \
       ipv6.ignore-auto-dns yes
