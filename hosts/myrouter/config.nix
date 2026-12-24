@@ -23,7 +23,6 @@ in {
     ../../modules/local-hardware-clock.nix
     ../../modules/pipewire.nix
     ../../modules/daily-system-update.nix
-    ../../modules/jellyfin-iptv-refresh.nix
   ];
 
   # BOOT related stuffV
