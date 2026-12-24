@@ -312,7 +312,9 @@ in {
     gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 5d";
+      # Sem --delete-older-than: apagar por idade removeria gerações
+      # mantidas pela rotina diária (keep-3). Só paths inalcançáveis.
+      options = "";
     };
   };
 

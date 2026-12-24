@@ -3,7 +3,7 @@
 #   nixos-rebuild switch --flake <flake>#myrouter
 #   flatpak update -y (apps do usuário)
 #   limpeza de gerações (manter apenas KEEP_GENERATIONS)
-#   nix-collect-garbage -d
+#   nix-collect-garbage (sem -d; só paths inalcançáveis)
 #   notificação (update_notify_system.py)
 # Este arquivo é lido pelo módulo daily-system-update.nix (builtins.readFile).
 
@@ -93,9 +93,11 @@ if [ -n "$TO_DELETE" ]; then
   done
 fi
 
-# 5) Coleta de lixo
+# 5) Coleta de lixo (sem -d: -d apagaria todas as gerações antigas dos
+#    perfis, anulando o passo 4; sem a flag só remove paths não
+#    referenciados pelas gerações mantidas)
 log "Executando coleta de lixo (garbage collection)"
-nix-collect-garbage -d
+nix-collect-garbage
 rc=$?
 log "nix-collect-garbage terminou com código $rc"
 if [ "$rc" -ne 0 ]; then status=1; fi
