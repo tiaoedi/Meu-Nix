@@ -115,6 +115,31 @@ in {
     # Inclui servidores NTP por IP (1.1.1.1) para o relógio sincronizar mesmo
     # sem DNS no boot — evita o loop DNSSEC/NTP quando o relógio está errado.
     timeServers = options.networking.timeServers.default ++ ["pool.ntp.org" "1.1.1.1"];
+
+    # Perfil cabeado declarativo: mantém a ordem Pi-hole (192.168.1.17)
+    # antes do fallback 1.1.1.1 mesmo após rebuilds/reboots.
+    networkmanager.ensureProfiles = {
+      profiles."Conexão cabeada 1" = {
+        connection = {
+          id = "Conexão cabeada 1";
+          uuid = "a7de8983-9758-3121-9a10-fbb391161d76";
+          type = "ethernet";
+          interface-name = "enp10s0";
+          autoconnect-priority = -999;
+        };
+        ipv4 = {
+          method = "manual";
+          address1 = "192.168.1.17/24";
+          gateway = "192.168.1.1";
+          dns = "192.168.1.17;1.1.1.1;";
+          ignore-auto-dns = true;
+        };
+        ipv6 = {
+          method = "disabled";
+          addr-gen-mode = "stable-privacy";
+        };
+      };
+    };
   };
 
   networking.nftables.enable = true;
