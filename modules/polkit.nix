@@ -13,8 +13,11 @@
         Type = "simple";
         ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
         Restart = "on-failure";
-        RestartSec = 1;
+        RestartSec = 5;
         TimeoutStopSec = 10;
+        # Sem limite de tentativas: se o compositor ainda não estiver pronto,
+        # o agente continua tentando (evita start-limit-hit → inativo até reboot).
+        StartLimitIntervalSec = 0;
       };
     };
   };
