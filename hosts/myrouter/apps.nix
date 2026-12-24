@@ -9,13 +9,15 @@
   # nixpkgs (autoPatchelf/wrapper próprio para NixOS); o SDK root montado aqui
   # aponta as imagens do usuário para as ferramentas Nix (emulator/adb), sem
   # depender dos binários Fedora.
+  androidSdk = pkgs.androidenv.composeAndroidPackages { includeSystemImages = false; };
+
   androidSdkRoot = pkgs.runCommand "myrouter-android-sdk-root" {} ''
     mkdir -p $out/platform-tools
     ln -s /home/pc120/Android/Sdk/system-images $out/system-images
     ln -s /home/pc120/Android/Sdk/platforms $out/platforms
     ln -s /home/pc120/Android/Sdk/build-tools $out/build-tools
     ln -s /home/pc120/Android/Sdk/cmdline-tools $out/cmdline-tools
-    ln -s ${pkgs.androidenv.androidPkgs.emulator}/libexec/android-sdk/emulator $out/emulator
+    ln -s ${androidSdk.emulator}/libexec/android-sdk/emulator $out/emulator
     ln -s ${pkgs.android-tools}/bin/adb $out/platform-tools/adb
     ln -s ${pkgs.android-tools}/bin/fastboot $out/platform-tools/fastboot
   '';
@@ -24,8 +26,8 @@
     export ANDROID_HOME="${androidSdkRoot}"
     export ANDROID_SDK_ROOT="${androidSdkRoot}"
     export ANDROID_AVD_HOME="$HOME/.android/avd"
-    export PATH="${pkgs.androidenv.androidPkgs.emulator}/bin:${pkgs.android-tools}/bin:$PATH"
-    exec ${pkgs.androidenv.androidPkgs.emulator}/bin/emulator "$@"
+    export PATH="${androidSdk.emulator}/bin:${pkgs.android-tools}/bin:$PATH"
+    exec ${androidSdk.emulator}/bin/emulator "$@"
   '';
 
   androidDesktopItems = [
