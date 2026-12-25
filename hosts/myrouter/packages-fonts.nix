@@ -23,7 +23,7 @@ in {
     (with pkgs; [
       # System Packages
       fastfetch
-      xorg.libXcursor # hrprbar-config (Configurações do Hyprland)
+      libxcursor # hrprbar-config (Configurações do Hyprland)
     ])
     ++ [
       python-packages

@@ -156,7 +156,7 @@
     libsForQt5.qtstyleplugin-kvantum # kvantum
     libsForQt5.qt5ct
     (mpv.override {scripts = [mpvScripts.mpris];}) # with tray
-    nvtopPackages.full
+    nvtop
     openssl # required by Rainbow borders
     pciutils
     networkmanagerapplet
@@ -181,7 +181,7 @@
     hyprcursor
     volantes-cursors
     numix-cursor-theme
-    libreoffice-fresh
+    libreoffice
     oh-my-posh
     qalculate-gtk
     gpu-screen-recorder

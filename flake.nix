@@ -6,7 +6,8 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     alejandra.url = "github:kamadorueda/alejandra/4.0.0";
     alejandra.inputs.nixpkgs.follows = "nixpkgs";
-    nixvim.url = "github:nix-community/nixvim/81d65e0cfb00df0269195b59f156c719cc045ab8";
+    nixvim.url = "github:nix-community/nixvim/073d2ee99c5de9550b2b9ee597abf9dd7eadefca";
+    nixvim.inputs.nixpkgs.follows = "nixpkgs";
     niri = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";

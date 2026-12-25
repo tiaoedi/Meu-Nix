@@ -9,13 +9,14 @@
   notifyBg = lib.attrByPath ["lib" "stylix" "colors" "base01"] "1e1e2e" config;
 in {
   # Bring in Nixvim's Home Manager module so programs.nixvim options exist
-  imports = [inputs.nixvim.homeManagerModules.nixvim];
+  imports = [inputs.nixvim.homeModules.nixvim];
 
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    nixpkgs.source = inputs.nixpkgs.outPath;
 
     globals = {
       mapleader = " ";
@@ -62,7 +63,7 @@ in {
       };
       bufferline.enable = true;
       indent-blankline.enable = true;
-      nvim-colorizer.enable = true;
+      colorizer.enable = true;
       illuminate.enable = true;
 
       # File tree (Neo-tree to match NVF)

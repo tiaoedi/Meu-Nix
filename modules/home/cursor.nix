@@ -15,6 +15,7 @@ in {
   home.packages = [hyprbarCursors];
 
   home.pointerCursor = {
+    enable = true;
     package = hyprbarCursors;
     name = "hyprbar-1";
     size = 32;

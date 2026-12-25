@@ -203,8 +203,8 @@ in {
   # Extra Logitech Support
   hardware = {
     logitech.wireless.enable = false;
-    logitech.wireless.enableGraphical = false;
   };
+  programs.solaar.enable = false;
 
   services.pulseaudio.enable = false; # stable branch
 
