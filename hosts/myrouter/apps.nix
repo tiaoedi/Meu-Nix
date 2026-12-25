@@ -88,8 +88,6 @@ in {
     mpv
     hyprland-guiutils
     niri
-    # quickshell já vem do input do flake
-
     # Rede / arquivos / containers
     cifs-utils
     nfs-utils
