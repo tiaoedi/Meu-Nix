@@ -22,8 +22,10 @@ in {
     configType = "lua";
     systemd.enable = false;
   };
+  # Arquivo regular (não symlink para o Nix store) para que o app
+  # hrprbar-config consiga gravar o bloco hyprbar-settings com backup.
   xdg.configFile."hypr/hyprland.lua" = {
-    source = ./hyprland.lua;
+    text = builtins.readFile ./hyprland.lua;
     force = true;
   };
 }

@@ -382,12 +382,12 @@ end)
 require("hyprbar-mc").apply()
 
 -- hyprbar-settings:begin
--- valores: {"animations:workspace_wraparound": true, "decoration:active_opacity": 1.0, "decoration:blur:enabled": false, "decoration:inactive_opacity": 1.0, "general:border_size": 1, "general:gaps_workspaces": 0}
+-- valores: {"animations:workspace_wraparound": true, "decoration:active_opacity": 0.9, "decoration:blur:enabled": true, "decoration:inactive_opacity": 0.9, "general:border_size": 1, "general:gaps_workspaces": 0}
 hl.config({
     ["animations.workspace_wraparound"] = true,
-    ["decoration.active_opacity"] = 1.0,
-    ["decoration.blur.enabled"] = false,
-    ["decoration.inactive_opacity"] = 1.0,
+    ["decoration.active_opacity"] = 0.9,
+    ["decoration.blur.enabled"] = true,
+    ["decoration.inactive_opacity"] = 0.9,
     ["general.border_size"] = 1,
     ["general.gaps_workspaces"] = 0,
 })
