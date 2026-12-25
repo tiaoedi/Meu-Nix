@@ -222,7 +222,6 @@
     wlr-randr
     wlogout
     wget
-    xarchiver
     yad
     yazi
     xdg-user-dirs #needed for copy.sh
