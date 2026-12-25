@@ -55,6 +55,23 @@
 
 ## 🔧 Manutenção NixOS
 
+### Hyprland Lua e efeito de vidro
+
+A configuração gravável do Hyprland, o efeito de vidro e o diagnóstico do
+`hyprbar-config` estão documentados em
+[`docs/hyprland-config-gravavel.md`](docs/hyprland-config-gravavel.md).
+
+Resumo:
+
+```sh
+update
+hyprctl reload
+hyprctl getoption decoration:blur:enabled
+```
+
+O arquivo `~/.config/hypr/hyprland.lua` deve ser regular e gravável, nunca um
+symlink direto para `/nix/store`.
+
 ````sh
 # Rebuildar o sistema
 update
