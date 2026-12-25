@@ -6,9 +6,7 @@
       fira-code-symbols
       font-awesome
       hackgen-nf-font
-      iosevka
-      nerd-fonts.iosevka-term
-      nerd-fonts.iosevka-term-slab
+      iosevka-bin
       ibm-plex
       inter
       lilex
@@ -31,9 +29,11 @@
       noto-fonts-cjk-serif
       noto-fonts-monochrome-emoji
       nerd-fonts.hack
+      nerd-fonts.iosevka
+      nerd-fonts.iosevka-term
+      nerd-fonts.iosevka-term-slab
       nerd-fonts.jetbrains-mono
       nerd-fonts.im-writing
-      nerd-fonts.iosevka
       nerd-fonts.lilex
       nerd-fonts.meslo-lg
       nerd-fonts.fira-mono

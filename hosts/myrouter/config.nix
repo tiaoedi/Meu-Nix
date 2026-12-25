@@ -9,6 +9,10 @@
 }: let
   inherit (import ./variables.nix) keyboardLayout;
 in {
+  # O output "doc" do Python 3.14 falha com Sphinx 9 (arquivo de busca ausente).
+  # Man/info permanecem instalados; docs opcionais não bloqueiam a geração.
+  environment.extraOutputsToInstall = lib.mkForce ["man" "info"];
+
   imports = [
     ./hardware.nix
     ./users.nix

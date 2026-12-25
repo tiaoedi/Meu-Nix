@@ -276,7 +276,6 @@
     acpilight
     #light
     lm_sensors
-    mission-center
     nextcloud-client
     # Development related
     luarocks

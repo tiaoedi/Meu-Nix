@@ -87,6 +87,27 @@
           '';
       });
 
+      # waypaper 2.8 ainda publica metadados Python 2.7.
+      waypaper = prev.waypaper.overrideAttrs (old: {
+        postPatch =
+          (old.postPatch or "")
+          + ''
+            sed -i -E 's/__version__ = "[^"]+"/__version__ = "${old.version}"/' waypaper/__main__.py
+          '';
+      });
+
+      # glances 5.0.0.1 tem metadados upstream 5.0.0.
+      glances = prev.glances.overrideAttrs (old: {
+        nativeBuildInputs =
+          (old.nativeBuildInputs or [])
+          ++ [final.python3Packages.pyprojectVersionPatchHook];
+      });
+
+      # Proton VPN publica a wheel como proton_vpn_gtk_app, não proton-vpn.
+      proton-vpn = prev.proton-vpn.overrideAttrs (_: {
+        dontCheckPythonMetadata = true;
+      });
+
     })
   ];
 }
