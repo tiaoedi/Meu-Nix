@@ -57,8 +57,11 @@ in {
     target="$HOME/.config/hypr/hyprland.lua"
     mkdir -p "$HOME/.config/hypr"
     if [ ! -e "$target" ] || [ -L "$target" ]; then
-      rm -f "$target"
-      install -m 644 ${./hyprland.lua} "$target"
+      # Prepare the file first and replace the old symlink atomically.
+      # This avoids a window where hrprbar-config sees ENOENT during rebuild.
+      tmp="$HOME/.config/hypr/.hyprland.lua.hm-new"
+      install -m 644 ${./hyprland.lua} "$tmp"
+      mv -Tf "$tmp" "$target"
       echo "hyprland.lua instalado como arquivo regular (gravável)."
     fi
   '';
