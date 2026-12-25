@@ -24,15 +24,24 @@ echo "Atualizando lock como candidato..."
 nix flake update
 
 echo "Validando build da toplevel (um job por vez)..."
-nix build --max-jobs 1 --no-link \
-  "$FLAKE_PATH#nixosConfigurations.myrouter.config.system.build.toplevel"
+candidate_system="$(nix build --max-jobs 1 --no-link --print-out-paths \
+  "$FLAKE_PATH#nixosConfigurations.myrouter.config.system.build.toplevel")"
 
 echo "Build validada; solicitando autorização Polkit para aplicar..."
-pkexec sh -c '
+if pkexec sh -c '
   git config --global --add safe.directory /home/pc120/nixos-install-kit/Meu-Nix
   exec nixos-rebuild switch --max-jobs 1 \
     --flake /home/pc120/nixos-install-kit/Meu-Nix#myrouter
-'
-
-keep_candidate=1
-echo "Atualização aplicada."
+'; then
+  keep_candidate=1
+  echo "Atualização aplicada."
+else
+  rc=$?
+  if [ "$(readlink /run/current-system 2>/dev/null || true)" = "$candidate_system" ]; then
+    # NixOS may activate the generation but return nonzero when an unrelated
+    # unit cannot be restarted. Keep lock consistent with the active system.
+    keep_candidate=1
+    echo "A geração nova está ativa, mas algum serviço reportou erro na ativação." >&2
+  fi
+  exit "$rc"
+fi
