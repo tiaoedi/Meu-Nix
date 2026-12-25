@@ -1,6 +1,5 @@
 # daily-system-update.sh — rotina diária:
-#   nix flake update --commit-lock-file
-#   nixos-rebuild switch --flake <flake>#myrouter
+#   atualizar lock, validar a toplevel, depois aplicar com nixos-rebuild
 #   flatpak update -y (apps do usuário)
 #   limpeza de gerações (manter apenas KEEP_GENERATIONS)
 #   nix-collect-garbage (sem -d; só paths inalcançáveis)
@@ -48,24 +47,39 @@ if ! flock -n 9; then
   exit 1
 fi
 
-# 1) Atualizar o flake (commit do flake.lock)
-log "Executando nix flake update --commit-lock-file"
-as_target_user nix flake update --commit-lock-file
-rc=$?
-log "nix flake update terminou com código $rc"
-if [ "$rc" -ne 0 ]; then status=1; fi
-
-# 2) Rebuild do sistema
-log "Executando nixos-rebuild switch --flake $FLAKE_PATH#myrouter"
+# 1) Atualizar lock como candidato, validar build, e só então aplicar.
+# Em qualquer falha, restaura exatamente o lock anterior e não troca sistema.
+LOCK_BACKUP="$(mktemp)"
+cp "$FLAKE_PATH/flake.lock" "$LOCK_BACKUP" || exit 1
+log "Executando nix flake update (lock candidato)"
+if ! as_target_user nix flake update; then
+  log "Falha ao atualizar flake; restaurando flake.lock anterior"
+  cp "$LOCK_BACKUP" "$FLAKE_PATH/flake.lock"
+  status=1
+else
+  log "Validando toplevel do sistema antes do switch"
+  if ! as_target_user nix build --max-jobs 1 --no-link "$FLAKE_PATH#nixosConfigurations.myrouter.config.system.build.toplevel"; then
+    log "Validação falhou; restaurando flake.lock anterior e mantendo geração ativa"
+    cp "$LOCK_BACKUP" "$FLAKE_PATH/flake.lock"
+    status=1
+  else
+    log "Build validada; aplicando configuração"
+    log "Executando nixos-rebuild switch --flake $FLAKE_PATH#myrouter"
 # O flake está em um repo git de outro usuário (pc120). O nix/libgit2, ao
 # resolver git+file://, exige que o repo seja "safe" para o usuário atual
 # (root no service). Garantimos isso de forma idempotente.
 git config --global --get-all safe.directory 2>/dev/null | grep -Fxq "$FLAKE_PATH" \
   || git config --global --add safe.directory "$FLAKE_PATH" || true
-nixos-rebuild switch --flake "$FLAKE_PATH#myrouter"
-rc=$?
-log "nixos-rebuild terminou com código $rc"
-if [ "$rc" -ne 0 ]; then status=1; fi
+    nixos-rebuild switch --max-jobs 1 --flake "$FLAKE_PATH#myrouter"
+    rc=$?
+    log "nixos-rebuild terminou com código $rc"
+    if [ "$rc" -ne 0 ]; then
+      cp "$LOCK_BACKUP" "$FLAKE_PATH/flake.lock"
+      status=1
+    fi
+  fi
+fi
+rm -f "$LOCK_BACKUP"
 
 # 3) Flatpaks (apps do usuário)
 log "Executando flatpak update -y"
