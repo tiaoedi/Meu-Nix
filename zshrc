@@ -14,9 +14,11 @@ alias lt='eza -a --tree --level=1 --icons'
 # Starting down here, are set in user.nix
 
 ##### Minhas alias #######
-alias upall="cd ~/nixos-install-kit/Meu-Nix
-nix flake update
-sudo nixos-rebuild switch --flake .#myrouter"
+# Esta config zsh é a do NIXOS; a versão do FEDORA fica em ~/dotfiles/zsh/.zshrc.
+# Ver ~/dotfiles/NIXOS-vs-FEDORA.md para a separação entre os repositórios.
+# upall: update seguro do flake (valida o build antes de aplicar e restaura
+# o flake.lock em caso de falha). O script mora neste repo, de propósito.
+alias upall="/home/pc120/nixos-install-kit/Meu-Nix/safe-flake-update.sh"
 alias update="sudo nixos-rebuild switch --flake /home/pc120/Meu-Nix#Nix"
 alias updatef="sudo nix flake update"
 alias ff="fastfetch"
