@@ -2,6 +2,16 @@
   nixpkgs.overlays = [
     (final: prev: rec {
       hyprbar = final.callPackage ../pkgs/hyprbar.nix {};
+      # Genymotion 3.12.0 (nixpkgs 27.05 ainda esta em 3.11.0)
+      genymotion = prev.genymotion.overrideAttrs (old: {
+        version = "3.12.0";
+        src = final.fetchurl {
+          url = "https://dl.genymotion.com/releases/genymotion-3.12.0/genymotion-3.12.0-linux_x64.run";
+          hash = "sha256-yUcvJds/w5lEzoIdzEGCamle0cPk4dA+v/f6+SRjh0c=";
+        };
+        # 3.12 nao traz mais tools/aapt
+        fixupPhase = builtins.replaceStrings [ "patchTool aapt\n" ] [ "" ] old.fixupPhase;
+      });
       # Helper: provide a clean cxxopts.pc to avoid broken upstream pc requiring non-existent icu-cu
       cxxoptsPcShim = final.runCommand "cxxopts-pc-shim" {} ''
                 mkdir -p $out/lib/pkgconfig
