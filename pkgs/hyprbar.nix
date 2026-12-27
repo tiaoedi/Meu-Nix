@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "hyprbar";
     tag = "v${finalAttrs.version}";
     # NAR sha256 of the v5.8.0.3 tree (verified against GitHub tag).
-    hash = "sha256-xgxuUm8Ni8aCKA6pxlGCeceCPJ9fH6ztRH1fAstVCtk=";
+    hash = "sha256-eXds8gS/aDQY0d70dl3Xq/BTUpDLCv8qDcGB8wCw59A=";
   };
 
   nativeBuildInputs = [
