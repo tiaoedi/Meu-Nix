@@ -52,14 +52,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyprbar";
-  version = "5.8.0.2";
+  version = "5.8.0.3";
 
   src = fetchFromGitHub {
     owner = "tiaoedi";
     repo = "hyprbar";
     tag = "v${finalAttrs.version}";
-    # NAR sha256 of the v5.8.0.2 tree (verified against GitHub tag).
-    hash = "sha256-CrC/PAduh+CR2V6JnpXu/jLGfQyzwfr+OqZUsTAg2/A=";
+    # NAR sha256 of the v5.8.0.3 tree (verified against GitHub tag).
+    hash = "sha256-xgxuUm8Ni8aCKA6pxlGCeceCPJ9fH6ztRH1fAstVCtk=";
   };
 
   nativeBuildInputs = [
