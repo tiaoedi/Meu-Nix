@@ -2,6 +2,10 @@
   nixpkgs.overlays = [
     (final: prev: rec {
       hyprbar = final.callPackage ../pkgs/hyprbar.nix {};
+      # FilmCraft 0.21.1 local (nixpkgs ainda em 0.20.1)
+      filmcraft = final.callPackage ../pkgs/filmcraft.nix {};
+      # PhotoCraft 0.25.0 local (nixpkgs ainda em 0.24.6)
+      photocraft = final.callPackage ../pkgs/photocraft.nix {};
       # Genymotion 3.12.0 (nixpkgs 27.05 ainda esta em 3.11.0)
       genymotion = prev.genymotion.overrideAttrs (old: {
         version = "3.12.0";

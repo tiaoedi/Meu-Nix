@@ -63,7 +63,7 @@ in {
     scrcpy
     protontricks
 
-    # ArtCraft (versões oficiais do nixpkgs)
+    # ArtCraft (versões oficiais do nixpkgs; filmcraft/photocraft via overrides locais)
     filmcraft
     gridcraft
     wordcraft
