@@ -111,6 +111,15 @@ in {
   # local mas escrito em UTC), o que quebra DNSSEC e o loop de NTP/DNS.
   local.hardware-clock.enable = false;
 
+  # zram: ~15 GiB de swap (memoryPercent = 48% de ~31,5 GiB de RAM).
+  zramSwap = {
+    enable = true;
+    priority = 100;
+    memoryPercent = 48;
+    swapDevices = 1;
+    algorithm = "zstd";
+  };
+
   # networking
   networking = {
     networkmanager.enable = true;
@@ -224,15 +233,6 @@ in {
     script = ''
       flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
     '';
-  };
-
-  # zram
-  zramSwap = {
-    enable = true;
-    priority = 100;
-    memoryPercent = 30;
-    swapDevices = 1;
-    algorithm = "zstd";
   };
 
   powerManagement = {
