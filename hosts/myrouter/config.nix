@@ -426,7 +426,6 @@ in {
     fsType = "binder";
     options = ["defaults"];
   };
-  catppuccin.autoEnable = false;
   xdg.portal = {
     enable = true;
     extraPortals = [pkgs.xdg-desktop-portal-gtk];

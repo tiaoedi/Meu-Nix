@@ -12,10 +12,6 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
   outputs = inputs @ {
     self,
@@ -93,7 +89,6 @@
               '';
             };
           }
-          inputs.catppuccin.nixosModules.catppuccin
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
