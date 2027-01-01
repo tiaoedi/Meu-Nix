@@ -61,6 +61,8 @@
           # ✅ cache permanente
           {
             nix.settings = {
+              # Sem fetch do registry em channels.nixos.org: snapshot local via environment.etc abaixo
+              flake-registry = "/etc/nix/flake-registry.json";
               extra-substituters = [
                 "https://niri.cachix.org"
                 "https://hyprland.cachix.org"
@@ -74,6 +76,7 @@
           # ✅ sessões para o ly
           {
             environment.etc = {
+              "nix/flake-registry.json".source = ./flake-registry.json;
               "wayland-sessions/niri.desktop".text = ''
                 [Desktop Entry]
                 Name=niri
